@@ -117,15 +117,14 @@ async function checkout() {
           <input type="text" name="address" required placeholder="123 Luxury Ave, NY">
         </div>
         <div class="form-group">
-          <label>Card Information</label>
-          <div class="mock-card-input">
-            <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" required>
-            <input type="text" placeholder="MM/YY" maxlength="5" style="width: 80px" required>
-            <input type="text" placeholder="CVC" maxlength="4" style="width: 70px" required>
+          <label>Payment Method</label>
+          <div style="background: rgba(201,169,110,0.1); border: 1px solid var(--gold); border-radius: 4px; padding: 12px 16px; color: var(--gold); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+            Cash on Delivery (COD)
           </div>
         </div>
         <button type="submit" class="btn-primary btn-full checkout-submit-btn">
-          <span>Pay $${cart.total.toLocaleString(undefined, {minimumFractionDigits:2})}</span>
+          <span>Confirm Order - $${cart.total.toLocaleString(undefined, {minimumFractionDigits:2})}</span>
         </button>
       </form>
     </div>
@@ -169,8 +168,8 @@ async function checkout() {
     });
 
     if (error) {
-      showToast('Payment failed. Please try again.');
-      submitBtn.innerHTML = `Pay $${cart.total.toLocaleString(undefined, {minimumFractionDigits:2})}`;
+      showToast('Order failed. Please try again.');
+      submitBtn.innerHTML = `Confirm Order - $${cart.total.toLocaleString(undefined, {minimumFractionDigits:2})}`;
       submitBtn.disabled = false;
       return;
     }
@@ -205,9 +204,9 @@ function showOrderSuccess(orderId) {
       <div class="success-icon">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
       </div>
-      <h2 class="checkout-title" style="margin-top: 24px;">Payment Successful</h2>
-      <p class="checkout-subtitle">Your order <strong>#${orderId}</strong> has been confirmed.</p>
-      <p style="color: var(--text-dim); font-size: 14px; margin-bottom: 32px;">A receipt has been sent to your email.</p>
+      <h2 class="checkout-title" style="margin-top: 24px;">Order Confirmed</h2>
+      <p class="checkout-subtitle">Your order <strong>#${orderId}</strong> has been successfully placed.</p>
+      <p style="color: var(--text-dim); font-size: 14px; margin-bottom: 32px;">You will pay upon delivery. A receipt has been sent to your email.</p>
       <button class="btn-primary" onclick="this.closest('.checkout-modal').remove()">Continue Shopping</button>
     </div>
   `;
