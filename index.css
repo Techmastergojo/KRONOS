@@ -1,0 +1,241 @@
+/* KRONOS INDUSTRIAL SYSTEM CENTRAL DESIGN TOKENS */
+:root {
+  --bg-obsidian: #0A0A0C;
+  --card-brushed: #141416;
+  --border-grid: #1D1D21;
+  --screw-highlight: #3A3A40;
+  --accent-copper: #C58A58;
+  --accent-orange: #FF4500;
+  --text-steel: #E5E5EB;
+  --text-dim: #7A7A85;
+  
+  --font-heading: 'Syne', sans-serif;
+  --font-telemetry: 'Share Tech Mono', monospace;
+  --font-body: 'Space Grotesk', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: none !important; /* Forces mechanical custom cursor across whole DOM */
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-steel);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  min-height: 100vh;
+  /* Carbon fiber / mechanical grid textures */
+  background-image: 
+    linear-gradient(rgba(30, 30, 34, 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 30, 34, 0.25) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Custom cursors */
+.custom-cursor {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--accent-copper);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.08s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.custom-cursor::before, .custom-cursor::after {
+  content: '';
+  position: absolute;
+  background-color: rgba(197, 138, 88, 0.3);
+}
+.custom-cursor::before {
+  top: -4px; bottom: -4px; left: 9px; width: 1px;
+}
+.custom-cursor::after {
+  left: -4px; right: -4px; top: 9px; height: 1px;
+}
+.custom-cursor-dot {
+  width: 4px;
+  height: 4px;
+  background-color: var(--accent-orange);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Grid app architecture */
+.grid-app-frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  z-index: 10;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: var(--card-brushed);
+  border-bottom: 1px solid var(--border-grid);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.logo-block {
+  display: flex;
+  flex-direction: column;
+}
+.logo-text {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-steel);
+  text-decoration: none;
+  letter-spacing: -1.5px;
+  line-height: 1;
+}
+.telemetry-sub {
+  font-family: var(--font-telemetry);
+  font-size: 9px;
+  color: var(--accent-copper);
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+.app-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-link {
+  font-family: var(--font-telemetry);
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 12px;
+  padding: 10px 15px;
+  letter-spacing: 1px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+.nav-link:hover, .active-nav-link {
+  color: var(--accent-copper);
+  border-color: var(--border-grid);
+  background-color: rgba(30, 30, 34, 0.3);
+}
+
+.cart-trigger-btn {
+  background: transparent;
+  border: 1px solid var(--border-grid);
+  color: var(--text-steel);
+  font-family: var(--font-telemetry);
+  padding: 8px 16px;
+  border-radius: 2px;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+.cart-trigger-btn:hover {
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
+  background-color: rgba(255, 69, 0, 0.05);
+}
+
+/* Warning alert */
+.telemetry-alert {
+  background-color: var(--accent-orange);
+  color: var(--bg-obsidian);
+  font-family: var(--font-telemetry);
+  text-align: center;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 5px 0;
+  letter-spacing: 3px;
+  position: relative;
+  z-index: 1100;
+}
+.hidden { display: none !important; }
+
+/* Main layout viewport styling */
+.main-viewport {
+  flex-grow: 1;
+  width: 100%;
+}
+.p-page {
+  padding: 40px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-steel);
+  letter-spacing: -1px;
+  margin-bottom: 30px;
+  border-left: 3px solid var(--accent-copper);
+  padding-left: 15px;
+}
+.empty-message {
+  grid-column: span 12;
+  text-align: center;
+  font-family: var(--font-telemetry);
+  color: var(--text-dim);
+  padding: 80px 0;
+  border: 1px dashed var(--border-grid);
+  border-radius: 4px;
+}
+
+/* Bento Grid */
+.bento-layout {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+/* CSS Rotating mechanical gears */
+@keyframes gear-clockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes gear-counter-clockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+.gear-cw {
+  animation: gear-clockwise 25s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+.gear-ccw {
+  animation: gear-counter-clockwise 30s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* Continuous ticking sweeping second hand (mechanical steps movement) */
+@keyframes ticking-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.hand-sweeper {
+  animation: ticking-sweep 60s steps(60) infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* Assembly Blowout Snapshot */
+@keyframes assembly-burst {
+  0% { transform: scale(1); filter: brightness(1); }
+  35% { transform: scale(1.08) rotate(1.5deg); filter: brightness(1.2) drop-shadow(0 0 15px rgba(197, 138, 88, 0.4)); }
+  100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+}
+.watch-assembly-effect {
+  animation: assembly-burst 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
