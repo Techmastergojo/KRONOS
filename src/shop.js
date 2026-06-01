@@ -87,26 +87,131 @@ export function initCartDrawer() {
 }
 
 async function checkout() {
-  if (cart.items.length === 0) return alert('Your cart is empty.');
-  const name = prompt('Full name:');
-  if (!name) return;
-  const email = prompt('Email address:');
-  if (!email) return;
-  const address = prompt('Shipping address:');
-  if (!address) return;
+  if (cart.items.length === 0) {
+    // Elegant custom toast instead of alert
+    showToast('Your cart is empty.');
+    return;
+  }
 
-  const { data, error } = await createStoreOrder({
-    customer_name: name,
-    customer_email: email,
-    shipping_address: address,
-    total_amount: cart.total,
-    items: cart.items
+  // Create modal element
+  const modal = document.createElement('div');
+  modal.className = 'checkout-modal';
+  modal.innerHTML = `
+    <div class="checkout-overlay"></div>
+    <div class="checkout-box">
+      <button class="checkout-close">&times;</button>
+      <h2 class="checkout-title">Secure Checkout</h2>
+      <p class="checkout-subtitle">Complete your order of ${cart.items.length} item(s) for $${cart.total.toLocaleString(undefined, {minimumFractionDigits:2})}</p>
+      
+      <form id="checkout-form" class="checkout-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="name" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" required placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label>Shipping Address</label>
+          <input type="text" name="address" required placeholder="123 Luxury Ave, NY">
+        </div>
+        <div class="form-group">
+          <label>Card Information</label>
+          <div class="mock-card-input">
+            <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" required>
+            <input type="text" placeholder="MM/YY" maxlength="5" style="width: 80px" required>
+            <input type="text" placeholder="CVC" maxlength="4" style="width: 70px" required>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary btn-full checkout-submit-btn">
+          <span>Pay $${cart.total.toLocaleString(undefined, {minimumFractionDigits:2})}</span>
+        </button>
+      </form>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  // Animate in
+  requestAnimationFrame(() => modal.classList.add('open'));
+
+  const closeBtn = modal.querySelector('.checkout-close');
+  const overlay = modal.querySelector('.checkout-overlay');
+  const form = modal.querySelector('#checkout-form');
+  const submitBtn = modal.querySelector('.checkout-submit-btn');
+
+  const closeModal = () => {
+    modal.classList.remove('open');
+    setTimeout(() => modal.remove(), 400);
+  };
+
+  closeBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', closeModal);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    submitBtn.innerHTML = '<span class="spinner"></span> Processing...';
+    submitBtn.disabled = true;
+
+    // Fake network delay for realism
+    await new Promise(r => setTimeout(r, 1500));
+
+    const fd = new FormData(form);
+    
+    // Attempt actual Supabase call for the mockup
+    const { data, error } = await createStoreOrder({
+      customer_name: fd.get('name'),
+      customer_email: fd.get('email'),
+      shipping_address: fd.get('address'),
+      total_amount: cart.total,
+      items: cart.items
+    });
+
+    if (error) {
+      showToast('Payment failed. Please try again.');
+      submitBtn.innerHTML = `Pay $${cart.total.toLocaleString(undefined, {minimumFractionDigits:2})}`;
+      submitBtn.disabled = false;
+      return;
+    }
+
+    closeModal();
+    closeDrawer();
+    cart.clear();
+    
+    // Show success state
+    showOrderSuccess(data.id.slice(0,8).toUpperCase());
   });
+}
 
-  if (error) return alert('Something went wrong. Please try again.');
-  alert(`Order confirmed! Your order ID is ${data.id.slice(0,8).toUpperCase()}`);
-  cart.clear();
-  closeDrawer();
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast-msg';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(() => t.classList.add('show'));
+  setTimeout(() => {
+    t.classList.remove('show');
+    setTimeout(() => t.remove(), 300);
+  }, 3000);
+}
+
+function showOrderSuccess(orderId) {
+  const modal = document.createElement('div');
+  modal.className = 'checkout-modal success-modal open';
+  modal.innerHTML = `
+    <div class="checkout-overlay"></div>
+    <div class="checkout-box" style="text-align: center; padding: 60px 40px;">
+      <div class="success-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h2 class="checkout-title" style="margin-top: 24px;">Payment Successful</h2>
+      <p class="checkout-subtitle">Your order <strong>#${orderId}</strong> has been confirmed.</p>
+      <p style="color: var(--text-dim); font-size: 14px; margin-bottom: 32px;">A receipt has been sent to your email.</p>
+      <button class="btn-primary" onclick="this.closest('.checkout-modal').remove()">Continue Shopping</button>
+    </div>
+  `;
+  document.body.appendChild(modal);
 }
 
 /* ══════════════════════════════════════════════
