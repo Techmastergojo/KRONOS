@@ -136,13 +136,16 @@ export async function renderHome(el) {
         <p class="hero-subtitle">Handcrafted mechanical chronographs forged from the finest materials. Each timepiece tells a story of precision.</p>
         <div class="hero-actions">
           <a href="#/collection" class="btn-primary">Shop Collection</a>
-          <a href="#/customizer" class="btn-outline">Build Your Own</a>
+          <a href="#/collection" class="btn-outline">View All Watches</a>
         </div>
       </div>
     </section>
 
+    <!-- Gold Divider -->
+    <div class="gold-divider reveal"><span></span></div>
+
     <!-- Featured -->
-    <section class="section">
+    <section class="section reveal">
       <div class="section-header">
         <p class="section-label">Curated Selection</p>
         <h2 class="section-title">Featured Timepieces</h2>
@@ -154,49 +157,68 @@ export async function renderHome(el) {
     </section>
 
     <!-- Story Banner -->
-    <section class="story-banner">
-      <p class="section-label">Our Philosophy</p>
-      <h2 class="section-title">The Art of Mechanical Time</h2>
-      <p>Every KRONOS timepiece is assembled by hand in our atelier, where master watchmakers bring together hundreds of components into a single, beating heart of precision. No batteries. No shortcuts. Just pure mechanical artistry.</p>
-      <a href="#/collection" class="btn-outline">Explore the Collection</a>
+    <section class="story-banner reveal">
+      <div class="story-bg" style="background-image:url('https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=1400&q=80')"></div>
+      <div class="story-ornament story-ornament--left"></div>
+      <div class="story-ornament story-ornament--right"></div>
+      <div class="story-inner">
+        <p class="section-label">Our Philosophy</p>
+        <h2 class="section-title">The Art of Mechanical Time</h2>
+        <p>Every KRONOS timepiece is assembled by hand in our atelier, where master watchmakers bring together hundreds of components into a single, beating heart of precision. No batteries. No shortcuts. Just pure mechanical artistry.</p>
+        <a href="#/collection" class="btn-outline">Explore the Collection</a>
+      </div>
     </section>
 
+    <!-- Gold Divider -->
+    <div class="gold-divider reveal"><span></span></div>
+
     <!-- Features -->
-    <section class="section">
+    <section class="section reveal">
+      <div class="section-header">
+        <p class="section-label">Why KRONOS</p>
+        <h2 class="section-title">Built Different</h2>
+        <p class="section-subtitle">Every detail, from warranty to movement, is designed around the collector.</p>
+      </div>
       <div class="features-row stagger">
-        <div class="feature-card fade-up">
+        <div class="feature-card reveal">
           <div class="feature-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
           <h3 class="feature-title">5-Year Warranty</h3>
           <p class="feature-desc">Every timepiece is backed by our comprehensive warranty covering movement and materials.</p>
+          <div class="feature-shimmer"></div>
         </div>
-        <div class="feature-card fade-up">
+        <div class="feature-card reveal">
           <div class="feature-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
           </div>
           <h3 class="feature-title">Free Shipping</h3>
           <p class="feature-desc">Complimentary insured shipping worldwide on all orders over $500.</p>
+          <div class="feature-shimmer"></div>
         </div>
-        <div class="feature-card fade-up">
+        <div class="feature-card reveal">
           <div class="feature-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
           <h3 class="feature-title">Swiss Movement</h3>
           <p class="feature-desc">In-house calibres designed and assembled in our manufacture, tested to chronometer standards.</p>
+          <div class="feature-shimmer"></div>
         </div>
       </div>
     </section>
 
     <!-- Newsletter -->
-    <section class="newsletter">
-      <p class="section-label">Stay Informed</p>
-      <h2 class="section-title">Join the Inner Circle</h2>
-      <p class="section-subtitle">Be the first to know about new releases and exclusive offers.</p>
-      <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; alert('Thank you for subscribing!');">
-        <input type="email" class="newsletter-input" placeholder="Your email address" required>
-        <button type="submit" class="btn-primary btn-sm">Subscribe</button>
-      </form>
+    <section class="newsletter-wrap reveal">
+      <div class="newsletter-glow"></div>
+      <div class="newsletter">
+        <p class="section-label">Stay Informed</p>
+        <h2 class="section-title">Join the Inner Circle</h2>
+        <p class="section-subtitle">Be the first to know about new releases and exclusive offers.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; alert('Thank you for subscribing!');">
+          <input type="email" class="newsletter-input" placeholder="Your email address" required>
+          <button type="submit" class="btn-primary btn-sm">Subscribe</button>
+        </form>
+      </div>
     </section>
   `;
 
