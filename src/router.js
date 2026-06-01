@@ -1,33 +1,44 @@
 export class Router {
-  constructor(routes, mountPoint) {
+  constructor(routes, mountEl) {
     this.routes = routes;
-    this.mountPoint = mountPoint;
-    window.addEventListener('hashchange', () => this.handleRouting());
-    window.addEventListener('load', () => this.handleRouting());
+    this.mount = mountEl;
+    window.addEventListener('hashchange', () => this.resolve());
+    this.resolve();
   }
 
-  handleRouting() {
-    const hash = window.location.hash || '#/';
-    let route = this.routes[hash];
+  resolve() {
+    const hash = location.hash || '#/';
+    // Match parameterized routes like #/product/:slug
+    let handler = this.routes[hash];
+    let params = {};
 
-    if (!route) {
-      // Fallback to home page if invalid path
-      route = this.routes['#/'];
+    if (!handler) {
+      for (const pattern of Object.keys(this.routes)) {
+        const regex = new RegExp('^' + pattern.replace(/:[^/]+/g, '([^/]+)') + '$');
+        const match = hash.match(regex);
+        if (match) {
+          handler = this.routes[pattern];
+          // Extract param names
+          const paramNames = (pattern.match(/:([^/]+)/g) || []).map(p => p.slice(1));
+          paramNames.forEach((name, i) => params[name] = match[i + 1]);
+          break;
+        }
+      }
     }
 
-    this.mountPoint.innerHTML = '';
-    route.render(this.mountPoint);
-    this.updateActiveNav(hash);
+    if (!handler) handler = this.routes['#/'];
+
+    this.mount.innerHTML = '';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    handler.render(this.mount, params);
+    this.setActiveNav(hash);
   }
 
-  updateActiveNav(hash) {
-    document.querySelectorAll('.nav-link').forEach(link => {
-      const linkHash = link.getAttribute('href');
-      if (linkHash === hash) {
-        link.classList.add('active-nav-link');
-      } else {
-        link.classList.remove('active-nav-link');
-      }
+  setActiveNav(hash) {
+    document.querySelectorAll('.site-nav .nav-link').forEach(link => {
+      const href = link.getAttribute('href');
+      const isActive = hash === href || (href !== '#/' && hash.startsWith(href));
+      link.classList.toggle('active', isActive);
     });
   }
 }
