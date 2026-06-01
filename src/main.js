@@ -1,5 +1,7 @@
 import { Router } from './router.js';
 import { isOfflineMode } from './supabase.js';
+import './customizer.js';
+import './shop.js';
 
 // Toggle dynamic warning headers
 if (isOfflineMode) {
