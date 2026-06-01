@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KRONOS // Custom Mechanical Chronographs</title>
+  <!-- Google Fonts: Syne (wide graphic display), Space Grotesk (body) and Share Tech Mono (telemetry readout) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Grotesk:wght@300;400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <!-- Premium custom mechanical crosshair cursor -->
+  <div id="kronos-cursor" class="custom-cursor"></div>
+  <div id="kronos-cursor-dot" class="custom-cursor-dot"></div>
+
+  <!-- Alert telemetry bar if offline fallbacks are active -->
+  <div id="telemetry-bar" class="telemetry-alert hidden">
+    <span>[ALERT: OFFLINE MOCK MODE ACTIVE // LOCALSTORAGE STORAGE ENGAGED]</span>
+  </div>
+
+  <!-- Central App Layout Grid -->
+  <div class="grid-app-frame">
+    <header class="app-header border-b border-grid">
+      <div class="logo-block">
+        <a href="#/" class="logo-text">KRONOS</a>
+        <span class="telemetry-sub">[ MECHANICAL // EST.2026 ]</span>
+      </div>
+      <nav class="app-nav">
+        <a href="#/" class="nav-link" data-route="shop">STORE CATALOG</a>
+        <a href="#/customizer" class="nav-link" data-route="customizer">CUSTOMIZER</a>
+        <button id="cart-trigger" class="cart-trigger-btn">
+          CART (<span id="cart-count">0</span>)
+        </button>
+      </nav>
+    </header>
+
+    <!-- Dynamic Mount Point -->
+    <main id="app-view-port" class="main-viewport"></main>
+  </div>
+
+  <!-- Slide-out Cart Drawer -->
+  <div id="cart-drawer" class="cart-drawer-panel">
+    <div class="cart-drawer-overlay"></div>
+    <div class="cart-drawer-content">
+      <div class="cart-header">
+        <h3>[ ACTIVE CART LIST ]</h3>
+        <button id="close-cart" class="btn-close-panel">X</button>
+      </div>
+      <div id="cart-items-container" class="cart-items-list"></div>
+      <div class="cart-footer">
+        <div class="total-row">
+          <span>SUBTOTAL</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+        <button id="checkout-btn" class="checkout-btn-heavy">INITIATE TRANSACTION CHECKOUT</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
